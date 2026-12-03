@@ -1,7 +1,21 @@
-﻿__pycache__/
+# Python
+__pycache__/
 *.pyc
 .venv/
 venv/
+
+# Environment variables
 .env
+
+# Jupyter
 .ipynb_checkpoints/
+
+# Datasets
+datasets/
+
+# Large Week 4 models
 models/random_forest_uncalibrated.joblib
+models/random_forest_calibrated.joblib
+
+# Temporary files
+*.log
