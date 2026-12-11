@@ -1,21 +1,55 @@
+
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
 venv/
 
 # Environment variables
 .env
+.env.*
 
 # Jupyter
 .ipynb_checkpoints/
 
-# Datasets
+# Raw datasets
 datasets/
 
-# Large Week 4 models
-models/random_forest_uncalibrated.joblib
-models/random_forest_calibrated.joblib
-
-# Temporary files
+# Logs and temporary files
 *.log
+*.tmp
+*.bak
+
+# Original / obsolete model versions
+models/random_forest_calibrated.joblib
+models/random_forest_uncalibrated.joblib
+models/week5_gradient_boosting_capped.joblib
+models/week5_gradient_boosting_capped_172.joblib
+
+# Local validation helpers
+scripts/check_week6_missing.py
+scripts/verify_week6_outputs.py
+test_*.py
+check_week5_test_data.py
+validate_week4_classifier.py
+validate_week5_regressor.py
+
+# Temporary submission archive
+Week5_Regression_Submission.zip
+# Local backup
+.gitignore.backup
+# Week 6 customer and invoice-level data
+reports/week6/invoice_predictions.csv
+reports/week6/cashflow_invoice_predictions.csv
+reports/week6/customer_risk_scores.csv
+reports/week6/customer_risk_submission.csv
+# Unused corrected model
+models/random_forest_uncalibrated_corrected.joblib
+
+# Old Week 5 submission model
+week5_submission/models/
+# Week 5 customer and invoice-level reports
+week5_submission/reports/week5_errors_by_customer.csv
+week5_submission/reports/week5_top_prediction_errors.csv
+week5_submission/reports/week5_expected_payment_dates.csv
+week5_submission/reports/week5_residuals.csv
