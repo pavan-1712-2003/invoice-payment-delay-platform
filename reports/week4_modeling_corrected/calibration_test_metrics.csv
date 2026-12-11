@@ -1,0 +1,3 @@
+model,brier_score,log_loss,test_rows
+Uncalibrated Random Forest,0.15690764237186236,0.48285906280666974,2359
+Sigmoid Calibrated Random Forest,0.15550187537309804,0.4813835979935387,2359
