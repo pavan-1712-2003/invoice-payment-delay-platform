@@ -1,0 +1,6 @@
+invoice_id,reason
+1930755138,Invoice weekday reduces the predicted late-payment probability.
+1930755138,No previously cleared invoices are recorded for this customer.
+1930755138,No previous invoice history is available for this customer.
+1930755138,Historical average payment delay is unavailable.
+1930755138,No recorded customer payment history contributes to higher predicted risk.
