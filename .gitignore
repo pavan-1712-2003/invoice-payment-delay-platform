@@ -53,3 +53,8 @@ week5_submission/reports/week5_errors_by_customer.csv
 week5_submission/reports/week5_top_prediction_errors.csv
 week5_submission/reports/week5_expected_payment_dates.csv
 week5_submission/reports/week5_residuals.csv
+
+!InvoiceIQ_Week6_Final/tests/test_api.py
+!InvoiceIQ_Week6_Final/datasets/
+!InvoiceIQ_Week6_Final/datasets/processed/
+!InvoiceIQ_Week6_Final/datasets/processed/invoices_features_all.parquet

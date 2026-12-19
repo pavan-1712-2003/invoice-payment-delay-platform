@@ -1,0 +1,3 @@
+currency,open_invoice_count,outstanding_amount,expected_30_day_collections,expected_90_day_collections,high_risk_customer_count
+CAD,123,4948885.78,4378515.844500031,4914432.904486238,57
+USD,1487,44105117.39,39355193.22389044,43819453.22478686,245

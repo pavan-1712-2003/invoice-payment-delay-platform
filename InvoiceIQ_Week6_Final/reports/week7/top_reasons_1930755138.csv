@@ -1,0 +1,6 @@
+feature,feature_value,shap_value,absolute_shap,direction
+invoice_day_of_week,0,-0.10617689174871156,0.10617689174871156,Decreases late-payment probability
+customer_previous_cleared_count,0,0.040985227527121935,0.040985227527121935,Increases late-payment probability
+customer_previous_invoice_count,0,0.04082195597627054,0.04082195597627054,Increases late-payment probability
+customer_previous_avg_delay,,0.03999669154607012,0.03999669154607012,Increases late-payment probability
+has_customer_payment_history,0,0.0329011217394401,0.0329011217394401,Increases late-payment probability
