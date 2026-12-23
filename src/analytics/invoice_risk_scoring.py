@@ -143,6 +143,7 @@ def generate_invoice_predictions(df, classifier, regressor):
     df = df.copy()
 
     classifier_data = df[CLASSIFIER_FEATURES]
+    
     regressor_data = df[REGRESSOR_FEATURES]
 
     class_one_index = list(classifier.classes_).index(1)

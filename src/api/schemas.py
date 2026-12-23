@@ -17,7 +17,7 @@ class InvoicePredictionRequest(BaseModel):
     invoice_day_of_week: int = Field(ge=0, le=6)
 
     payment_term_days: int = Field(ge=0)
-    posting_to_due_days: int = Field(ge=0)
+    posting_to_due_days: int
 
     is_due_date_anomaly: int = Field(ge=0, le=1)
     has_customer_payment_history: int = Field(ge=0, le=1)
@@ -25,9 +25,11 @@ class InvoicePredictionRequest(BaseModel):
     customer_previous_invoice_count: int = Field(ge=0)
     customer_previous_cleared_count: int = Field(ge=0)
 
-    customer_previous_late_rate: float = Field(ge=0, le=1)
-    customer_previous_avg_delay: float
-    customer_previous_median_delay: float
+    customer_previous_late_rate: float | None = Field(
+    default=None, ge=0, le=1
+)
+    customer_previous_avg_delay: float | None = None
+    customer_previous_median_delay: float | None = None
 
     @model_validator(mode="after")
     def validate_invoice_date(self):
@@ -45,26 +47,23 @@ class InvoicePredictionRequest(BaseModel):
                 "Cleared invoice count cannot exceed previous invoice count"
             )
         return self
-
-    @model_validator(mode="after")
-    def validate_history_flag(self):
-
-        if self.has_customer_payment_history == 0:
-            if (
-                self.customer_previous_invoice_count != 0
-                or self.customer_previous_cleared_count != 0
-            ):
+        @model_validator(mode="after")
+        def validate_history_flag(self):
+          if self.has_customer_payment_history == 0:
+            if self.customer_previous_cleared_count != 0:
                 raise ValueError(
-                    "Customer history counts must be zero when history flag is 0"
+                    "Customer history cannot have cleared invoices when history flag is 0."
                 )
 
         if self.has_customer_payment_history == 1:
-            if self.customer_previous_invoice_count == 0:
+            if self.customer_previous_cleared_count == 0:
                 raise ValueError(
-                    "Previous invoice count must be greater than zero when history flag is 1"
+                    "Customer history flag cannot be 1 when no invoices are cleared."
                 )
 
         return self
+
+
 class InvoicePredictionResponse(BaseModel):
     late_payment_probability: float
     expected_delay_days: float
