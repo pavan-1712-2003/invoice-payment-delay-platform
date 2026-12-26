@@ -55,3 +55,21 @@ week5_submission/reports/week5_expected_payment_dates.csv
 week5_submission/reports/week5_residuals.csv
 
 
+
+# Private project data - never publish
+datasets/processed/
+reports/
+
+# Local-only presentation and backup
+InvoiceIQ_Project_Presentation.pptx
+frontend/app_backup.py
+
+# Local audit files
+InvoiceIQ_Code_Audit.txt
+InvoiceIQ_Source_Review.zip
+
+src/api/prediction_data_service.py
+
+docs/image.png
+
+src/api/main_local_backup.py

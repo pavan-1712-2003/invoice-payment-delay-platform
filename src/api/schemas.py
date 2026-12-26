@@ -9,15 +9,17 @@ class InvoicePredictionRequest(BaseModel):
     document_type: str
     cust_payment_terms: str
 
-    total_open_amount: float = Field(ge=0)
+    total_open_amount: float = Field(
+        ge=0, le=1_000_000_000_000, allow_inf_nan=False
+    )
 
-    invoice_year: int
+    invoice_year: int = Field(ge=1900, le=2100)
     invoice_month: int = Field(ge=1, le=12)
     invoice_day: int = Field(ge=1, le=31)
     invoice_day_of_week: int = Field(ge=0, le=6)
 
-    payment_term_days: int = Field(ge=0)
-    posting_to_due_days: int
+    payment_term_days: int = Field(ge=0, le=365)
+    posting_to_due_days: int = Field(ge=-365, le=365)
 
     is_due_date_anomaly: int = Field(ge=0, le=1)
     has_customer_payment_history: int = Field(ge=0, le=1)
@@ -26,10 +28,16 @@ class InvoicePredictionRequest(BaseModel):
     customer_previous_cleared_count: int = Field(ge=0)
 
     customer_previous_late_rate: float | None = Field(
-    default=None, ge=0, le=1
-)
-    customer_previous_avg_delay: float | None = None
-    customer_previous_median_delay: float | None = None
+        default=None, ge=0, le=1, allow_inf_nan=False
+    )
+
+    customer_previous_avg_delay: float | None = Field(
+        default=None, ge=-3650, le=3650, allow_inf_nan=False
+    )
+
+    customer_previous_median_delay: float | None = Field(
+        default=None, ge=-3650, le=3650, allow_inf_nan=False
+    )
 
     @model_validator(mode="after")
     def validate_invoice_date(self):
@@ -42,27 +50,49 @@ class InvoicePredictionRequest(BaseModel):
 
     @model_validator(mode="after")
     def validate_customer_history(self):
-        if self.customer_previous_cleared_count > self.customer_previous_invoice_count:
+
+        if (
+            self.customer_previous_cleared_count
+            > self.customer_previous_invoice_count
+        ):
             raise ValueError(
-                "Cleared invoice count cannot exceed previous invoice count"
+                "Cleared invoice count cannot exceed previous invoice count."
             )
-        return self
-        @model_validator(mode="after")
-        def validate_history_flag(self):
-          if self.has_customer_payment_history == 0:
-            if self.customer_previous_cleared_count != 0:
+
+        if self.has_customer_payment_history == 0:
+
+            if (
+                self.customer_previous_invoice_count != 0
+                or self.customer_previous_cleared_count != 0
+            ):
                 raise ValueError(
-                    "Customer history cannot have cleared invoices when history flag is 0."
+                    "Customer history counts must be zero when history flag is 0."
                 )
 
-        if self.has_customer_payment_history == 1:
-            if self.customer_previous_cleared_count == 0:
+            if self.customer_previous_late_rate not in (None, 0):
                 raise ValueError(
-                    "Customer history flag cannot be 1 when no invoices are cleared."
+                    "Historical late rate must be zero or null when no history exists."
                 )
 
-        return self
+            if self.customer_previous_avg_delay not in (None, 0):
+                raise ValueError(
+                    "Historical average delay must be zero or null when no history exists."
+                )
 
+            if self.customer_previous_median_delay not in (None, 0):
+                raise ValueError(
+                    "Historical median delay must be zero or null when no history exists."
+                )
+
+        if (
+            self.has_customer_payment_history == 1
+            and self.customer_previous_invoice_count == 0
+        ):
+            raise ValueError(
+                "Customer history flag cannot be 1 when no previous invoices exist."
+            )
+
+        return self
 
 class InvoicePredictionResponse(BaseModel):
     late_payment_probability: float
