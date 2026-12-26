@@ -354,16 +354,6 @@ The recorded API test result is 7 passed, with one non-fatal deprecation warning
 - Evaluate forecasts on additional time periods.
 - Add automated end-to-end tests.
 
-## 12. Final Submission Checklist
 
-- [x] Five-section Streamlit dashboard implemented.
-- [x] FastAPI integration for the main dashboard workflows.
-- [x] Main dashboard and prediction flows manually tested.
-- [x] API test suite: 7 passing tests.
-- [ ] Final repository and GitHub reproducibility review.
-- [ ] Verify architecture diagram and all required artefacts are present in the repository.
-- [ ] Prepare a 10–12 slide project presentation.
-- [ ] Prepare a 10-minute live or recorded demonstration.
-- [ ] Prepare a concise resume-ready project summary.
 
 **Final project status:** Weeks 1–7 completed. Week 8 application implementation and primary functional validation completed; final submission deliverables remain.
