@@ -1,12 +1,22 @@
+import sys
+from pathlib import Path
+
+# Add project root to Python import path
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 import requests
 import streamlit as st
-
 from datetime import date
-from frontend.customer_history import get_customer_history, get_customer_list
+
+from frontend.customer_history import (
+    get_customer_history,
+    get_customer_list
+)
 
 # FastAPI backend URL
 API_URL = "https://invoice-payment-delay-api.onrender.com"
-
 
 def check_api_status():
     try:
