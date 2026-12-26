@@ -5,7 +5,7 @@ from datetime import date
 from frontend.customer_history import get_customer_history, get_customer_list
 
 # FastAPI backend URL
-API_URL = "http://127.0.0.1:8000"
+API_URL = "https://invoice-payment-delay-api.onrender.com"
 
 
 def check_api_status():
